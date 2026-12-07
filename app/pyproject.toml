@@ -1,0 +1,13 @@
+[project]
+name = "activation-tracker-team-v2"
+version = "0.1.0"
+dependencies = [
+    "streamlit[snowflake]>=1.67.0",
+    "pandas",
+]
+
+[tool.uv]
+exclude-newer = "7 days"
+
+[tool.uv.exclude-newer-package]
+streamlit = false

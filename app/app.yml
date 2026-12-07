@@ -1,0 +1,52 @@
+# created-by: snowflake-apps-streamlit; template=streamlit-template; skill-version=1.0.0
+version: 2
+
+runtime: python
+streamlit: true
+
+# Set before `snow app deploy`: `snow app setup --app-name=<app_name> --dry-run`
+# prints them, and `build_eai` if one is needed. `name` is upper case.
+name: ACTIVATION_TRACKER_TEAM_APP_V2
+database: TEMP
+schema: CSHEATS_SALES_MONITORING
+query_warehouse: SNOWADHOC
+
+# Streamlit runs only on serverless compute, fixed at first deploy.
+compute_resource: SERVERLESS
+
+label: Activation Tracker (Team) v2
+description: Multi-user Activation Tracker on Snowflake App Runtime.
+icon: icon.svg
+
+install:
+  commands:
+    # Installs pyproject.toml's dependencies into .venv, which the run phase uses.
+    - ["uv", "sync", "--no-dev"]
+
+run:
+  # Keep launch.py: it configures the server and both connections.
+  command: [".venv/bin/python", "launch.py", "run", "streamlit_app.py"]
+
+dev:
+  # Required: the Workspaces preview runs this instead of `run`.
+  command: [".venv/bin/python", "launch.py", "run", "streamlit_app.py"]
+
+environment_variables: []
+
+# Not uploaded. Each entry is a file or directory name, matched at any depth.
+ignore:
+  - output
+  - .git
+  - .env*
+  - __pycache__
+  - "*.pyc"
+  - .pytest_cache
+  - .venv
+  - venv
+  - uv.lock
+  - secrets.toml
+  - secrets.toml.*
+  - snowflake.log
+  - README.md
+  - AGENTS.md
+  - check_local.py
